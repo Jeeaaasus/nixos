@@ -29,7 +29,10 @@
 
   boot.kernelModules = [ "ceph" ];
 
-  boot.kernelParams = [ "ipv6.disable=1" ];
+  boot.kernelParams = [
+    "ipv6.disable=1"
+    "amdgpu.dcfeaturemask=0x402"  # enable HDMI 2.1 FRL
+  ];
 
   services.xserver.xkb = {
     layout = if (vars ? keyboard-layout) && vars.keyboard-layout != "" then vars.keyboard-layout else "se";
@@ -136,6 +139,7 @@
     duplicati = {
       enable = true;
       user = "root";
+      package = pkgs_stable.duplicati;
     };
 
     input-remapper = {
@@ -183,5 +187,10 @@
         proton-ge-bin
       ];
     };
+
+    gpu-screen-recorder = {
+      enable = true;
+    };
+
   };
 }
