@@ -22,6 +22,10 @@
           allowUnfree = true;
 
           permittedInsecurePackages = [];
+
+          problems.handlers = {
+            "gtk+".broken = "warn";  # lutris-0.5.22
+          };
         };
 
         overlays = [];
