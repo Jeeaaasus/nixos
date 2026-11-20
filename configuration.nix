@@ -94,6 +94,7 @@
     users = [ "${vars.username}" ];
     commands = [
       {command = "/etc/profiles/per-user/${vars.username}/bin/nh os boot*"; options = [ "SETENV" "NOPASSWD" ];}
+      {command = "/etc/profiles/per-user/${vars.username}/bin/pangolin up"; options = [ "SETENV" "NOPASSWD" ];}
     ];
   }];
 

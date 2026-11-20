@@ -99,6 +99,7 @@
         jq = ''nix shell nixpkgs#jq -c jq'';
         nslookup = ''nix shell nixpkgs#dig -c nslookup'';
         ncdu = ''nix shell nixpkgs#ncdu -c ncdu'';
+        vpn = ''if pangolin status client | head -n 2 | tail +2 | grep -q "Connected" ; then pangolin down; else pangolin up; fi'';
       };
       bashrcExtra = ''
         export PATH="$PATH:$HOME/bin:$HOME/.local/bin"
