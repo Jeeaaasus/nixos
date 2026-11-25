@@ -93,7 +93,7 @@
       enableCompletion = true;
       shellAliases = {
         rebuild = ''cd ~/nix && sudo nh os switch --bypass-root-check path:.'';
-        update = ''cd ~/nix && sudo nh os boot --bypass-root-check --update --ask path:. && git add flake.lock && git commit -m "$(date +'%Y%m%d')" -m "$(nix shell nixpkgs#nvd -c nvd diff $(ls -dt /nix/var/nix/profiles/* | head -3 | tail -2 | tac) | tail +3 | awk '{gsub(/-${vars.hostname}/, sprintf("%${toString (builtins.stringLength vars.hostname + 1)}s", "")); print}')"'';
+        update = ''cd ~/nix && sudo nh os boot --bypass-root-check --update --diff full --ask path:. && git add flake.lock && git commit -m "$(date +'%Y%m%d')" -m "$(nix shell nixpkgs#nvd -c nvd diff $(ls -dt /nix/var/nix/profiles/* | head -3 | tail -2 | tac) | tail +3 | awk '{gsub(/-${vars.hostname}/, sprintf("%${toString (builtins.stringLength vars.hostname + 1)}s", "")); print}')"'';
         dev = ''nix develop'';
         gs = ''git status'';
         jq = ''nix shell nixpkgs#jq -c jq'';
